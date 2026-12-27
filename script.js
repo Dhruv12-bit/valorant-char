@@ -38,7 +38,7 @@ jQuery(document).ready(function () {
                 }
             });
         }
-        window.onload = onLoadTest();
+        onLoadTest();
         function customclassadd() {
             if (jQuery(".banner-loop-one").hasClass('slick-current')) {
                 jQuery(".header-section-main").removeClass("header-section-orange");
@@ -70,26 +70,14 @@ jQuery(document).ready(function () {
         // Custom Mouse Pointer 
         let cursor = document.querySelector('.cursor');
         let cursorScale = document.querySelectorAll('.cursor-scale');
-        let mouseX = 0;
-        let mouseY = 0;
-
-        gsap.to({}, 0.016, {
-            repeat: -1,
-            onRepeat: function () {
-                gsap.set(cursor, {
-                    css: {
-                        left: mouseX,
-                        top: mouseY,
-                    }
-                })
-            }
-        });
+        let setCursorX = gsap.quickTo(cursor, 'left', { duration: 0.08, ease: 'power2.out' });
+        let setCursorY = gsap.quickTo(cursor, 'top', { duration: 0.08, ease: 'power2.out' });
         window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        })
+            setCursorX(e.clientX);
+            setCursorY(e.clientY);
+        });
         cursorScale.forEach(link => {
-            link.addEventListener('mousemove', () => {
+            link.addEventListener('mouseenter', () => {
                 cursor.classList.add('grow');
                 if (link.classList.contains('small')) {
                     cursor.classList.remove('grow');
